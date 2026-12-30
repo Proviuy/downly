@@ -21,7 +21,7 @@ Descargador de videos multiplataforma, simple y gratuito, con la calidad que eli
 
 ## ¿Qué es Downly?
 
-Una aplicación web que reúne seis plataformas en una sola interfaz. Cada red social tiene sus propios colores, con un diseño minimalista y pensado para computadoras y celulares.
+Una aplicación que reúne seis plataformas en una sola interfaz. Cada red social tiene sus propios colores, con un diseño minimalista y pensado para computadoras y celulares.
 
 ## ¿Qué puedo hacer?
 
@@ -30,11 +30,15 @@ Una aplicación web que reúne seis plataformas en una sola interfaz. Cada red s
 - Explorar las opciones de calidad de la interfaz y su estética personalizada.
 - Usar la página desde el celular o la computadora, sin instalar nada.
 
+## Downly para Windows
+
+<h2><a href="https://github.com/Proviuy/downly/actions/workflows/desktop-windows.yml"><img src="assets/logo.svg" width="28" height="28" alt="Downly" align="absmiddle"> &nbsp;DESCARGAR DOWNLY PARA WINDOWS</a></h2>
+
+La edición de escritorio incluye una ventana personalizada con esquinas redondeadas, las seis pestañas, selección de calidades detectadas, carpeta de salida, progreso y cancelación. Utiliza un motor local sin servidor de descarga ni Python instalado. Abrí la compilación más reciente que haya finalizado correctamente y descargá el artefacto `Downly-Windows-x64`. Extraé el ZIP y ejecutá el programa portable. [Más información](desktop/README.md).
+
 ## Estado del proyecto
 
-Downly está en desarrollo. Esta primera versión web incluye el diseño, la detección de enlaces y un selector de calidades de ejemplo. Las descargas reales aún no están disponibles.
-
-Hecho únicamente con HTML, CSS y JavaScript, publicado en GitHub Pages.
+La edición web (HTML, CSS y JavaScript en GitHub Pages) sigue siendo una demostración del diseño; las descargas reales no están disponibles desde esa página. La edición de escritorio (Electron) incorpora el motor local y está en desarrollo: la disponibilidad de las calidades y la compatibilidad real dependen de cada plataforma.
 
 ## ¿Por qué hice esto?
 
