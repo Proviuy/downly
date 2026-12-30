@@ -1,0 +1,59 @@
+{
+  "name": "downly-desktop",
+  "version": "1.0.0",
+  "description": "Downly para Windows: todos tus videos autorizados en una aplicación de escritorio.",
+  "author": "by Provi",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "prepare:assets": "node prepare-assets.cjs",
+    "smoke": "electron . --smoke-test",
+    "dist": "npm run prepare:assets && electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.17.0",
+    "simple-icons": "16.39.0"
+  },
+  "build": {
+    "appId": "uy.provi.downly.desktop",
+    "productName": "Downly",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "lib/**/*",
+      "ui/**/*",
+      "THIRD_PARTY.md",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "tools",
+        "to": "tools",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Downly-${version}-Windows-x64-portable.${ext}"
+    },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    }
+  }
+}
