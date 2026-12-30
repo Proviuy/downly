@@ -6,12 +6,12 @@
 <meta name="description" content="Todas tus plataformas favoritas en un solo descargador.">
 <title>Downly · by Provi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23171717'/%3E%3Cpath d='M16 7v13m-6-6 6 6 6-6M8 22v3h16v-3' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=0.2.1">
 <script src="script.js?v=0.2" defer></script>
 </head>
 <body data-platform="youtube">
 <header class="dl-head">
-  <div class="dl-brand"><span class="dl-mark" aria-hidden="true">↓</span>downly<span style="color:var(--brand);margin-left:-10px">.</span></div>
+  <div class="dl-brand"><span class="dl-mark" aria-hidden="true"><svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>downly<span style="color:var(--brand);margin-left:-10px">.</span></div>
   <span class="dl-credit">by Provi</span>
 </header>
 <nav class="dl-nav" aria-label="Plataformas">
@@ -29,10 +29,10 @@
     <p class="dl-desc">Pegá un enlace y elegí la calidad de tu video.</p>
   </div>
   <form class="dl-search" id="dl-form">
-    <span class="dl-link-icon" aria-hidden="true">↗</span>
+    <span class="dl-link-icon" aria-hidden="true"><svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.7-5.7l-2 2M14 11a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.7 5.7l2-2"/></svg></span>
     <input class="dl-url" id="dl-url" aria-label="Enlace del video" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" required>
-    <button type="button" class="dl-paste" id="dl-paste" aria-label="Pegar enlace" title="Pegar enlace">▤</button>
-    <button type="submit" class="dl-btn" id="dl-search-btn">Buscar →</button>
+    <button type="button" class="dl-paste" id="dl-paste" aria-label="Pegar enlace" title="Pegar enlace"><svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 14h8m-8 4h5"/></svg></button>
+    <button type="submit" class="dl-btn" id="dl-search-btn">Buscar <svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </form>
   <div class="dl-message" id="dl-message" aria-live="polite"></div>
   <section class="dl-result" id="dl-result" aria-label="Vista previa de las calidades" hidden>
@@ -43,13 +43,13 @@
     </div>
     <div class="dl-line"></div>
     <div class="dl-controls">
-      <div class="dl-field"><label for="dl-quality">Calidad y formato</label><select id="dl-quality"></select></div>
-      <button type="button" class="dl-btn dl-download" id="dl-download" disabled>↓ Descargar</button>
+      <div class="dl-field"><label for="dl-quality">Calidad y formato</label><div class="dl-select-wrap"><select id="dl-quality"></select><svg class="dl-select-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      <button type="button" class="dl-btn dl-download" id="dl-download" disabled><svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg> Descargar</button>
     </div>
     <div id="dl-result-note" aria-live="polite">Calidades ilustrativas; dependen de cada video.</div>
   </section>
   <p class="dl-info" id="dl-info">La descarga de videos reales todavía no está disponible desde la web.</p>
 </main>
-<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Vista previa · v0.2</span></span></footer>
+<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Vista previa · v0.2.1</span></span></footer>
 </body>
 </html>
