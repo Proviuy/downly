@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" width="68" height="68" alt="Downly">
+
 # downly.
 
 **Todas tus plataformas. Un solo lugar.**
@@ -15,49 +17,57 @@ Descargador de videos multiplataforma, simple y gratuito, con la calidad que eli
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://www.twitch.tv/)
 [![Kick](https://img.shields.io/badge/Kick-53FC18?style=flat-square&logo=kick&logoColor=black)](https://kick.com/)
 
-<h1 align="center"><a href="https://proviuy.github.io/downly/"><img src="assets/logo.svg" width="34" height="34" alt="Downly" align="absmiddle"> &nbsp;ABRIR DOWNLY</a></h1>
+<h1><a href="https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-portable.exe"><img src="assets/logo.svg" width="32" height="32" alt="Downly" align="absmiddle"> &nbsp;DESCARGAR DOWNLY</a></h1>
+
+Windows 10/11 · 64 bits · Portable · Gratis
+
+<h2><a href="https://proviuy.github.io/downly/">VER DEMO WEB</a></h2>
+
+La demo sirve para conocer el diseño y las pestañas; no realiza descargas reales.
 
 </div>
 
 ## ¿Qué es Downly?
 
-Una aplicación que reúne seis plataformas en una sola interfaz. Cada red social tiene sus propios colores, con un diseño minimalista y pensado para computadoras y celulares.
+Una aplicación que reúne YouTube, TikTok, Instagram, X, Twitch y Kick en una sola interfaz. Cada plataforma tiene su propia estética. La edición de escritorio usa un motor local para descargar videos directamente en tu computadora.
 
-## ¿Qué puedo hacer?
+## Cómo descargar y abrir Downly
 
-- Pegar un enlace para detectar automáticamente la plataforma.
-- Cambiar entre YouTube, TikTok, Instagram, X, Twitch y Kick.
-- Explorar las opciones de calidad de la interfaz y su estética personalizada.
-- Usar la página desde el celular o la computadora, sin instalar nada.
+1. Hacé clic en **[Descargar Downly](https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-portable.exe)**.
+2. Guardá el archivo `Downly-Windows-x64-portable.exe` en tu computadora.
+3. Hacé doble clic para abrirlo. Es una aplicación portable: **no hay que instalar Python, Node.js ni configurar servidores**.
 
-## Downly para Windows
+Requiere Windows 10 u 11 de 64 bits y conexión a internet para analizar y descargar los enlaces. La primera versión no está firmada con un certificado comercial: descargala únicamente desde este repositorio oficial. Si todavía no está publicada la primera versión, podés consultar el progreso de la [compilación de Windows](https://github.com/Proviuy/downly/actions/workflows/desktop-windows.yml).
 
-<h2><a href="https://github.com/Proviuy/downly/actions/workflows/desktop-windows.yml"><img src="assets/logo.svg" width="28" height="28" alt="Downly" align="absmiddle"> &nbsp;DESCARGAR DOWNLY PARA WINDOWS</a></h2>
+## Cómo usar la aplicación
 
-La edición de escritorio incluye una ventana personalizada con esquinas redondeadas, las seis pestañas, selección de calidades detectadas, carpeta de salida, progreso y cancelación. Utiliza un motor local sin servidor de descarga ni Python instalado. Abrí la compilación más reciente que haya finalizado correctamente y descargá el artefacto `Downly-Windows-x64`. Extraé el ZIP y ejecutá el programa portable. [Más información](desktop/README.md).
+1. Pegá el enlace del video o clip.
+2. Confirmá que tenés autorización para descargarlo y presioná **Buscar**.
+3. Elegí una de las calidades y formatos que estén disponibles para ese video.
+4. Seleccioná la carpeta donde querés guardarlo y presioná **Descargar**.
+5. Seguí el progreso desde la aplicación y abrí la carpeta cuando termine.
 
 ## Estado del proyecto
 
-La edición web (HTML, CSS y JavaScript en GitHub Pages) sigue siendo una demostración del diseño; las descargas reales no están disponibles desde esa página. La edición de escritorio (Electron) incorpora el motor local y está en desarrollo: la disponibilidad de las calidades y la compatibilidad real dependen de cada plataforma.
+- **Demo web:** muestra la interfaz original desde el navegador, sin motor de descargas.
+- **Windows:** versión de escritorio con una ventana personalizada de esquinas redondeadas, motor local, selector de calidad y carpeta de descarga, progreso y cancelación.
+
+Las plataformas pueden cambiar sus servicios; no se garantiza que todos los enlaces o todas las calidades estén disponibles. Downly no elimina marcas de agua incorporadas al video ni accede a contenido restringido.
 
 ## ¿Por qué hice esto?
 
-Me gusta crear aplicaciones que resuelvan problemas de mi día a día. Quería reunir los videos de distintas redes en un solo lugar, sin tener que usar una página diferente para cada plataforma.
-
-No soy programador; desarrollo mis proyectos con ayuda de la IA y los comparto por si a alguien más le sirven.
-
-## Sobre el proyecto
+Quería reunir los videos de distintas redes en un solo lugar, sin tener que usar una página diferente para cada plataforma.
 
 Proyecto independiente y sin fines de lucro. No está afiliado a las plataformas mencionadas. Utilizá Downly únicamente para contenido que tengas derecho a descargar y de acuerdo con las condiciones de cada servicio.
 
 Los logos de las redes se muestran mediante [Simple Icons](https://simpleicons.org/); pertenecen a sus respectivos titulares.
 
+[Información técnica de la versión de escritorio](desktop/README.md) · [Versiones publicadas](https://github.com/Proviuy/downly/releases)
+
 ---
 
 <div align="center">
 
-Hecho en Uruguay 🇺🇾 · **by Provi**
-
-[@provi.uy](https://instagram.com/provi.uy) · [Más proyectos](https://github.com/Proviuy)
+**by Provi** · [Más proyectos](https://github.com/Proviuy)
 
 </div>
