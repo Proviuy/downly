@@ -82,3 +82,16 @@ body .dl-meta{overflow-wrap:anywhere}
 body .dl-download{min-width:150px}
 body .dl-info{padding:0 3px;font-size:12px;color:var(--sub);margin-top:17px}
 @media(max-width:560px){body .dl-head,body .dl-nav{padding-left:12px;padding-right:12px}body .dl-controls{grid-template-columns:1fr}body .dl-download{grid-column:1/-1}body .dl-state{font-size:11px}}
+
+/* Iconos de interfaz y selector con espacio interior uniforme. */
+body .dl-ui-icon{display:block;flex:none;width:19px;height:19px}
+body .dl-mark .dl-ui-icon{width:22px;height:22px;stroke-width:2.1}
+body .dl-link-icon .dl-ui-icon{width:18px;height:18px}
+body .dl-paste{padding:0;min-width:42px;min-height:42px}
+body .dl-paste .dl-ui-icon{width:20px;height:20px}
+body .dl-btn .dl-ui-icon{width:18px;height:18px;stroke-width:2.1}
+body .dl-select-wrap{position:relative;min-width:0;width:100%}
+body .dl-select-wrap select{appearance:none;-webkit-appearance:none;display:block;padding:10px 44px 10px 13px;cursor:pointer}
+body .dl-select-chevron{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;display:block;color:var(--sub);pointer-events:none}
+body .dl-select-wrap:focus-within .dl-select-chevron{color:var(--brand)}
+@media(max-width:560px){body .dl-paste{min-width:36px}body .dl-select-chevron{right:16px}}
