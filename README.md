@@ -15,7 +15,7 @@ Descargador de videos multiplataforma, simple y gratuito, con la calidad que eli
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://www.twitch.tv/)
 [![Kick](https://img.shields.io/badge/Kick-53FC18?style=flat-square&logo=kick&logoColor=black)](https://kick.com/)
 
-<h1 align="center"><a href="https://proviuy.github.io/downly/">⬇️ ABRIR DOWNLY</a></h1>
+<h1 align="center"><a href="https://proviuy.github.io/downly/"><img src="assets/logo.svg" width="34" height="34" alt="Downly" align="absmiddle"> &nbsp;ABRIR DOWNLY</a></h1>
 
 </div>
 
