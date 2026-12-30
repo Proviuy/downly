@@ -1,0 +1,53 @@
+name: Publicar Downly para Windows
+on:
+  workflow_run:
+    workflows: ["Compilar Downly para Windows"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID de la compilación exitosa de Windows
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verificar compilación y publicar ejecutable
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          metadata="$(gh api "repos/$REPO/actions/runs/$RUN_ID")"
+          jq -e --arg repo "$REPO" '.conclusion == "success" and .workflow_id == 473910270 and .head_branch == "main" and .head_repository.full_name == $repo' <<<"$metadata" >/dev/null
+          sha="$(jq -r '.head_sha' <<<"$metadata")"
+          mkdir -p "$RUNNER_TEMP/downly-release"
+          cd "$RUNNER_TEMP/downly-release"
+          gh run download "$RUN_ID" --repo "$REPO" --name Downly-Windows-x64 --dir .
+          shopt -s nullglob
+          files=(Downly-*-Windows-x64-portable.exe)
+          [[ ${#files[@]} -eq 1 && -s "${files[0]}" ]]
+          file="${files[0]}"
+          [[ "$file" =~ ^Downly-([0-9]+\.[0-9]+\.[0-9]+)-Windows-x64-portable\.exe$ ]]
+          version="${BASH_REMATCH[1]}"
+          tag="desktop-v$version"
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Esta versión ya está publicada; aumentá la versión para una compilación nueva."
+            exit 0
+          fi
+          mv -- "$file" Downly-Windows-x64-portable.exe
+          gh release create "$tag" 'Downly-Windows-x64-portable.exe#Downly para Windows (64 bits, portable)' \
+            --repo "$REPO" --target "$sha" --title "Downly Desktop $version" --latest \
+            --notes "Versión portable para Windows 10/11 de 64 bits. Descargá el archivo EXE y abrilo; no requiere instalación ni Python. El motor funciona localmente. Utilizá Downly solo con videos propios o autorizados. Esta compilación no está firmada con un certificado comercial."
