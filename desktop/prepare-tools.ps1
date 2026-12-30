@@ -28,7 +28,7 @@ $workspace = Join-Path ([System.IO.Path]::GetTempPath()) ("downly-ffmpeg-" + [gu
 New-Item -ItemType Directory -Path $workspace | Out-Null
 try {
   $archive = Join-Path $workspace "ffmpeg.zip"
-  $ffVersion = Get-ReleaseAsset "FFmpeg-Builds/FFmpeg-Builds" "latest" "ffmpeg-master-latest-win64-lgpl-shared.zip" $archive
+  $ffVersion = Get-ReleaseAsset "FFmpeg-Builds/FFmpeg-Builds" "tags/autobuild-2026-12-30-12-43" "ffmpeg-n9.1-69-g8cae55430e-win64-lgpl-shared-9.1.zip" $archive
   Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $workspace "unpacked")
   $ffExe = Get-ChildItem (Join-Path $workspace "unpacked") -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
   if (!$ffExe) { throw "FFmpeg no se encontro en el paquete oficial" }
