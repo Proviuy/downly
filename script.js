@@ -22,7 +22,7 @@ function platformFor(raw){
 
 function demo(){
   const heights=current==='youtube'?[2160,1440,1080,720,480,360,240,144]:[1080,720,480,360];
-  quality.replaceChildren(...heights.map(n=>new Option(n+'p · MP4',String(n))));
+  quality.replaceChildren(...heights.map(n=>new Option(n+'p · MP4 · 60 fps',String(n))));
   quality.value='1080';
   $('dl-result').hidden=false;
   $('dl-video-title').textContent='Un día en Punta del Este';
@@ -62,6 +62,7 @@ $('dl-form').addEventListener('submit',e=>{
   message.textContent='Enlace de '+platforms[detected].name+' reconocido. Las descargas reales aún no están disponibles.';
 });
 quality.addEventListener('change',()=>{
-  $('dl-result-note').textContent=quality.value+'p · MP4 · Selección de ejemplo';
+  $('dl-result-note').textContent=quality.value+'p · MP4 · 60 fps · Selección de ejemplo';
 });
 selectPlatform('youtube');
+

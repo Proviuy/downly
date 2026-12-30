@@ -15,11 +15,15 @@ test('selects available video formats, merges audio only when possible, excludes
  const info={formats:[
   {format_id:'18',vcodec:'avc1.123',acodec:'mp4a',ext:'mp4',height:360,fps:30},
   {format_id:'137',vcodec:'avc1',acodec:'none',ext:'mp4',height:1080,fps:30},
+  {format_id:'299',vcodec:'avc1',acodec:'none',ext:'mp4',height:1080,fps:60,tbr:9000},
   {format_id:'140',vcodec:'none',acodec:'mp4a',ext:'m4a',abr:128},
   {format_id:'drm',vcodec:'avc1',acodec:'mp4a',ext:'mp4',height:2160,has_drm:true}
  ]};
- assert.deepEqual(formatsFor(info,true).map(x=>x.engineId),['137+140','18']);
- assert.deepEqual(formatsFor(info,false).map(x=>x.engineId),['18']);
+ assert.deepEqual(formatsFor(info,true).map(x=>x.engineId),['299+140','18']);
+ assert.deepEqual(formatsFor(info,false).map(x=>x.engineId),[]);
+ const result=formatsFor(info,true);
+ assert.deepEqual(result.map(x=>x.label),['1080p · MP4 · 60 fps','360p · MP4 · 60 fps']);
+ assert.deepEqual(result.map(x=>x.converted),[false,true]);
  assert.throws(()=>ensureAccessible({availability:'private'}));
  assert.throws(()=>ensureAccessible({is_live:true}));
 });
@@ -28,3 +32,4 @@ test('does not accept files outside download folder',()=>{
  assert.ok(insideFolder(temp,require('node:path').join(temp,'movie.mp4')));
  assert.ok(!insideFolder(temp,require('node:path').join(temp,'..','movie.mp4')));
 });
+

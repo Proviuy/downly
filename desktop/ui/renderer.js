@@ -11,7 +11,7 @@ const platforms={
 };
 let current='youtube',ready=false,busy=false,token=null,formatList=[],cancelled=false;
 const tabs=[...document.querySelectorAll('.dl-tab')];
-const url=$('dl-url'),quality=$('dl-quality'),message=$('dl-message'),permission=$('dl-permission');
+const url=$('dl-url'),quality=$('dl-quality'),message=$('dl-message');
 const progressArea=$('dl-progress-area'),download=$('dl-download'),search=$('dl-search-btn'),searchLabel=search.innerHTML;
 function platformFor(raw){
   try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;return Object.keys(platforms).find(k=>platforms[k].hosts.some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))||null;}catch{return null;}
@@ -21,16 +21,16 @@ function hideResult(){
  $('dl-thumbnail').hidden=true;$('dl-thumbnail').removeAttribute('src');setEnabled();
 }
 function setEnabled(){
- search.disabled=!ready||busy;download.disabled=!ready||busy||!token||!permission.checked;
+ search.disabled=!ready||busy;download.disabled=!ready||busy||!token;
  quality.disabled=busy;url.disabled=busy;$('dl-paste').disabled=busy;
- permission.disabled=busy;$('dl-folder').disabled=busy;tabs.forEach(t=>t.disabled=busy);
+ $('dl-folder').disabled=busy;tabs.forEach(t=>t.disabled=busy);document.querySelectorAll('.dl-tool-tab').forEach(t=>t.disabled=busy);
 }
 function selectPlatform(key,keepURL=false){
  current=key;document.body.dataset.platform=key;
  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.platform===key)));
  $('dl-platform-name').textContent=platforms[key].name;$('dl-platform-icon').dataset.logo=platforms[key].logo;
  url.placeholder=platforms[key].placeholder;if(!keepURL)url.value='';
- message.textContent='';permission.checked=false;hideResult();
+ message.textContent='';hideResult();
 }
 function showFolder(folder){const name=folder.split(/[\\/]/).filter(Boolean).pop()||folder;$('dl-folder-label').textContent=name;$('dl-folder').title=folder;}
 function formatTime(seconds){
@@ -40,7 +40,7 @@ function formatTime(seconds){
 }
 function describeChoice(){
  const selected=formatList.find(f=>f.id===quality.value);
- $('dl-result-note').textContent=selected?'Calidad seleccionada: '+selected.height+'p · '+selected.ext.toUpperCase():'Seleccioná una calidad disponible.';
+ $('dl-result-note').textContent=selected?'Calidad seleccionada: '+selected.height+'p · MP4 · 60 fps'+(selected.converted?' (conversión de fotogramas)':''):'Seleccioná una calidad disponible.';
 }
 function showResult(data){
  token=data.token;formatList=data.formats;
@@ -65,7 +65,6 @@ url.addEventListener('input',()=>{
  if(detected&&detected!==current)selectPlatform(detected,true);
  else{message.textContent='';hideResult();}
 });
-permission.addEventListener('change',setEnabled);
 quality.addEventListener('change',describeChoice);
 $('dl-folder').addEventListener('click',async()=>{try{showFolder(await api.chooseFolder());}catch(e){message.textContent=uiError(e);}});
 $('dl-reveal').addEventListener('click',async()=>{if(!await api.openFolder())message.textContent='No se pudo abrir la carpeta.';});
@@ -74,18 +73,17 @@ $('dl-form').addEventListener('submit',async e=>{
  const detected=platformFor(url.value.trim());
  if(!detected){message.textContent='Ingresá un enlace de una plataforma compatible.';return;}
  if(detected!==current)selectPlatform(detected,true);
- if(!permission.checked){message.textContent='Confirmá que tenés autorización para descargar este contenido.';return;}
  hideResult();busy=true;cancelled=false;setEnabled();search.textContent='Buscando…';message.textContent='Consultando las calidades disponibles…';
- try{const result=await api.inspect(url.value.trim(),true);showResult(result);message.textContent='';}
+ try{const result=await api.inspect(url.value.trim());showResult(result);message.textContent='';}
  catch(e){message.textContent=uiError(e);}
  finally{busy=false;search.innerHTML=searchLabel;setEnabled();}
 });
 download.addEventListener('click',async()=>{
- if(!ready||busy||!token||!permission.checked)return;
+ if(!ready||busy||!token)return;
  busy=true;cancelled=false;setEnabled();progressArea.hidden=false;$('dl-reveal').hidden=true;
  $('dl-cancel').hidden=false;$('dl-cancel').disabled=false;$('dl-progress').value=0;$('dl-progress-text').textContent='Preparando descarga…';message.textContent='';
  try{
-   const result=await api.download(token,quality.value,true);
+   const result=await api.download(token,quality.value);
    $('dl-progress').value=100;$('dl-progress-text').textContent='Descargado: '+result.filename;
    $('dl-reveal').hidden=false;
  }catch(e){
@@ -102,14 +100,15 @@ if(api){
   if(!busy||cancelled||progressArea.hidden)return;
   if(typeof data.percent==='number'){
     $('dl-progress').value=data.percent;
-    $('dl-progress-text').textContent=data.state==='done'?'Finalizando…':data.percent.toFixed(0)+' %'+(data.speed?' · '+data.speed:'')+(data.eta?' · Restante '+data.eta:'');
+    $('dl-progress-text').textContent=data.state==='done'?'Finalizando…':data.state==='converting'?'Convirtiendo a MP4 · 60 fps · '+data.percent.toFixed(0)+' %':data.percent.toFixed(0)+' %'+(data.speed?' · '+data.speed:'')+(data.eta?' · Restante '+data.eta:'');
   }
  });
  api.state().then(s=>{
-  ready=s.engineReady;showFolder(s.folder);$('dl-state').dataset.ready=String(ready);
-  $('dl-state-text').textContent=ready?'Motor local · v1.0':'Falta el motor de descargas';
+  ready=s.engineReady&&s.mergeReady;showFolder(s.folder);$('dl-state').dataset.ready=String(ready);
+  $('dl-state-text').textContent=ready?'Motor local · v1.1':'Falta el motor de descargas';
   if(!s.mergeReady&&ready)message.textContent='FFmpeg no está disponible; algunas calidades no aparecerán.';
   setEnabled();
  }).catch(e=>{message.textContent=uiError(e);$('dl-state-text').textContent='Motor no disponible';});
 }else{$('dl-state-text').textContent='Vista previa';}
 selectPlatform('youtube');
+

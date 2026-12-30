@@ -1,23 +1,17 @@
-# downly. — Escritorio
+# downly. — Escritorio 1.1
 
-Edición portable para Windows 10/11 de 64 bits, independiente de la página web de Downly.
+Edición para Windows 10/11 de 64 bits.
 
-- Ventana propia sin barra de título de Windows, con esquinas redondeadas y controles de minimizar/cerrar.
-- Seis plataformas con sus colores y el logo original.
-- Detección de enlaces, lista de formatos compatibles, carpeta de salida configurable, progreso y cancelación.
-- Motor local: no necesita Render, Railway ni Python instalado por el usuario.
-- Aplicación gratuita para contenido propio o expresamente autorizado. No elimina marcas de agua incorporadas ni accede a contenido restringido.
+- Ventana propia, oscura, con esquinas redondeadas.
+- Seis plataformas y un selector de una opción por resolución disponible, MP4 a 60 fps.
+- Si el original tiene menos de 60 fps, se convierte la frecuencia sin inventar detalle.
+- Carpeta de salida, progreso y cancelación. El instalador evita descomprimir la aplicación en cada apertura.
+- Herramientas locales PDF ↔ Word (texto editable, sin OCR y sin reproducción fiel del diseño), edición de páginas PDF y PDF ↔ JPEG.
 
-## Ejecutar
+## Instalar
 
-Descargá el artefacto de Windows desde [GitHub Actions](https://github.com/Proviuy/downly/actions), extraé el ZIP y abrí el ejecutable portable. No requiere instalación de Python.
-
-La primera compilación no está firmada con certificado comercial. Verificá siempre que el archivo provenga de este repositorio oficial.
+Descargá [el instalador oficial](https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-Setup.exe), ejecutalo y seguí las instrucciones. Abrí Downly desde el escritorio o Inicio. No requiere instalar Python, Node.js ni usar un servidor. La compilación no está firmada con un certificado comercial; usá únicamente el repositorio oficial.
 
 ## Desarrollo
 
-Compilación Windows mediante GitHub Actions. Dependencias: Electron, yt-dlp (binario autónomo), FFmpeg y Node.js (motor de JavaScript incluido en el paquete). 
-
-La compatibilidad real de descarga depende de las plataformas y de los archivos disponibles. Los formatos sin video o con DRM se excluyen; la aplicación combina video y audio con FFmpeg cuando la fuente permite disponer de ambos.
-
-La versión de escritorio no modifica la interfaz de GitHub Pages.
+Compilación en Windows mediante GitHub Actions. Electron, yt-dlp, FFmpeg y Node.js se incluyen en el paquete; también se incorporan las bibliotecas de documentos para trabajar sin conexión. Las herramientas PDF no envían tus archivos a servidores. Las descargas de video requieren Internet y dependen de lo que la plataforma permita obtener. Usá contenido propio o autorizado. No se eliminan marcas de agua ya grabadas ni se accede a contenido restringido.

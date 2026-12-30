@@ -6,8 +6,10 @@
 <meta name="description" content="Todas tus plataformas favoritas en un solo descargador.">
 <title>Downly · by Provi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=0.2.2">
-<script src="script.js?v=0.2" defer></script>
+<link rel="stylesheet" href="style.css?v=1.1.0">
+<script src="script.js?v=1.1.0" defer></script>
+<link rel="stylesheet" href="tools-panel.css?v=1.1.0">
+<script src="tools-panel.js?v=1.1.0" defer></script>
 </head>
 <body data-platform="youtube">
 <header class="dl-head">
@@ -22,7 +24,12 @@
   <button class="dl-tab" type="button" data-platform="twitch" aria-selected="false"><span class="dl-brand-icon" data-logo="twitch" aria-hidden="true"></span>Twitch</button>
   <button class="dl-tab" type="button" data-platform="kick" aria-selected="false"><span class="dl-brand-icon" data-logo="kick" aria-hidden="true"></span>Kick</button>
 </nav>
-<main class="dl-main">
+<nav class="dl-tools-nav" aria-label="Herramientas adicionales">
+  <button class="dl-tool-tab" type="button" data-tool="word" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-word">W</span></span> PDF ↔ Word</button>
+  <button class="dl-tool-tab" type="button" data-tool="edit" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-edit">✎</span></span> Editar PDF</button>
+  <button class="dl-tool-tab" type="button" data-tool="jpeg" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-image">▧</span></span> PDF ↔ JPEG</button>
+</nav>
+<main class="dl-main" id="dl-video-main">
   <div class="dl-hero">
     <div class="dl-platform"><span id="dl-platform-icon" class="dl-brand-icon" data-logo="youtube" aria-hidden="true"></span></div>
     <h1>Descarga videos de <span id="dl-platform-name">YouTube</span></h1>
@@ -38,7 +45,7 @@
   <section class="dl-result" id="dl-result" aria-label="Vista previa de las calidades" hidden>
     <div class="dl-example" id="dl-example"><span class="dl-dot"></span> <span id="dl-example-label">Vista previa · datos de ejemplo</span></div>
     <div class="dl-video">
-      <div class="dl-thumb"><span aria-hidden="true" style="font-size:26px">▶</span><span id="dl-duration" class="dl-length"></span></div>
+      <div class="dl-thumb"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5z"/></svg><span id="dl-duration" class="dl-length"></span></div>
       <div class="dl-video-text"><div id="dl-video-title" class="dl-video-title"></div><div id="dl-video-meta" class="dl-meta"></div></div>
     </div>
     <div class="dl-line"></div>
@@ -48,8 +55,27 @@
     </div>
     <div id="dl-result-note" aria-live="polite">Calidades ilustrativas; dependen de cada video.</div>
   </section>
-  <p class="dl-info" id="dl-info">La descarga de videos reales todavía no está disponible desde la web.</p>
+  <p class="dl-info" id="dl-info">Demo de video. Para realizar descargas, usá la edición de Windows. Las herramientas PDF sí funcionan desde esta página.</p>
 </main>
-<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Vista previa · v0.2.2</span></span></footer>
+<main class="dl-main tool-main" id="dl-tool-main" hidden>
+  <div class="tool-head">
+    <span class="tool-badge" id="tool-icon" aria-hidden="true"></span>
+    <h1 id="tool-title"></h1><p id="tool-description"></p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-directions" id="tool-directions" aria-label="Dirección de conversión"></div>
+    <label class="tool-file"><input type="file" id="tool-file"><strong id="tool-file-label">Seleccioná un archivo</strong><span id="tool-file-name">Hasta 100 MB en total</span></label>
+    <div class="tool-edit-fields" id="tool-edit-fields" hidden>
+      <span class="tool-page-count" id="tool-page-count"></span>
+      <label>Qué querés hacer<select id="tool-action"><option value="remove">Quitar las páginas indicadas</option><option value="keep">Extraer solo las páginas indicadas</option></select></label>
+      <label>Páginas<input type="text" id="tool-pages" placeholder="Ej.: 1, 3-5, 8" autocomplete="off"></label>
+    </div>
+    <p class="tool-hint" id="tool-hint"></p>
+    <div class="tool-actions"><button class="dl-btn" type="button" id="tool-run" disabled>Procesar archivo</button><a class="tool-save" id="tool-save" hidden>Guardar archivo</a></div>
+    <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Vista previa · v1.1</span></span></footer>
 </body>
 </html>
+

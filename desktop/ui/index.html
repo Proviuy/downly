@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Downly · by Provi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="style.css">
 <script src="renderer.js" defer></script>
+<link rel="stylesheet" href="tools-panel.css?v=1.1.0">
+<script src="tools-panel.js?v=1.1.0" defer></script>
 </head>
 <body data-platform="youtube"><div id="desktop-shell">
 <header class="dl-head">
@@ -22,7 +24,12 @@
   <button class="dl-tab" type="button" data-platform="twitch" aria-selected="false"><span class="dl-brand-icon" data-logo="twitch" aria-hidden="true"></span>Twitch</button>
   <button class="dl-tab" type="button" data-platform="kick" aria-selected="false"><span class="dl-brand-icon" data-logo="kick" aria-hidden="true"></span>Kick</button>
 </nav>
-<main class="dl-main">
+<nav class="dl-tools-nav" aria-label="Herramientas adicionales">
+  <button class="dl-tool-tab" type="button" data-tool="word" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-word">W</span></span> PDF ↔ Word</button>
+  <button class="dl-tool-tab" type="button" data-tool="edit" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-edit">✎</span></span> Editar PDF</button>
+  <button class="dl-tool-tab" type="button" data-tool="jpeg" aria-selected="false"><span class="tool-badge" aria-hidden="true"><span class="half-pdf">P</span><span class="half-image">▧</span></span> PDF ↔ JPEG</button>
+</nav>
+<main class="dl-main" id="dl-video-main">
   <div class="dl-hero">
     <div class="dl-platform"><span id="dl-platform-icon" class="dl-brand-icon" data-logo="youtube" aria-hidden="true"></span></div>
     <h1>Descarga videos de <span id="dl-platform-name">YouTube</span></h1>
@@ -35,22 +42,22 @@
     <button type="submit" class="dl-btn" id="dl-search-btn">Buscar <svg class="dl-ui-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </form>
   <div class="desktop-options">
-    <label class="permission" for="dl-permission"><input type="checkbox" id="dl-permission"> Tengo autorización para descargar este contenido.</label>
+    <span class="dl-format-note">MP4 · 60 fps</span>
     <button id="dl-folder" type="button" class="folder-button" aria-label="Cambiar carpeta de descargas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span id="dl-folder-label">Descargas</span><span class="folder-edit">Cambiar</span></button>
   </div>
   <div class="dl-message" id="dl-message" aria-live="polite"></div>
   <section class="dl-result" id="dl-result" aria-label="Resultado de la búsqueda" hidden>
     <div class="dl-example" id="dl-example"><span class="dl-dot"></span> <span id="dl-example-label">Video encontrado</span></div>
     <div class="dl-video">
-      <div class="dl-thumb"><span aria-hidden="true" style="font-size:26px">▶</span><img id="dl-thumbnail" alt="" hidden><span id="dl-duration" class="dl-length"></span></div>
+      <div class="dl-thumb"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5 21 12 6 20.5z"/></svg><img id="dl-thumbnail" alt="" hidden><span id="dl-duration" class="dl-length"></span></div>
       <div class="dl-video-text"><div id="dl-video-title" class="dl-video-title"></div><div id="dl-video-meta" class="dl-meta"></div></div>
     </div>
     <div class="dl-line"></div>
     <div class="dl-controls">
-      <div class="dl-field"><label for="dl-quality">Calidad y formato</label><div class="dl-select-wrap"><select id="dl-quality"></select><svg class="dl-select-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      <div class="dl-field"><label for="dl-quality">Calidad</label><div class="dl-select-wrap"><select id="dl-quality"></select><svg class="dl-select-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div></div>
       <button type="button" class="dl-btn dl-download" id="dl-download" disabled><span class="dl-download-glyph" aria-hidden="true"></span> Descargar</button>
     </div>
-    <div id="dl-result-note" aria-live="polite">Seleccioná la calidad disponible que prefieras.</div>
+    <div id="dl-result-note" aria-live="polite">Elegí la resolución disponible. El archivo se guarda como MP4 a 60 fps.</div>
   <div id="dl-progress-area" class="desktop-progress" hidden>
       <div class="progress-line"><span id="dl-progress-text" aria-live="polite">Preparando la descarga…</span><button type="button" id="dl-cancel" class="text-action">Cancelar</button></div>
       <progress id="dl-progress" max="100" value="0" aria-label="Progreso de descarga"></progress>
@@ -59,7 +66,26 @@
   </section>
   <div id="dl-empty" class="desktop-empty"><span class="dl-download-glyph" aria-hidden="true"></span><span>Listo para buscar un video</span></div>
 </main>
+<main class="dl-main tool-main" id="dl-tool-main" hidden>
+  <div class="tool-head">
+    <span class="tool-badge" id="tool-icon" aria-hidden="true"></span>
+    <h1 id="tool-title"></h1><p id="tool-description"></p>
+  </div>
+  <div class="tool-card">
+    <div class="tool-directions" id="tool-directions" aria-label="Dirección de conversión"></div>
+    <label class="tool-file"><input type="file" id="tool-file"><strong id="tool-file-label">Seleccioná un archivo</strong><span id="tool-file-name">Hasta 100 MB en total</span></label>
+    <div class="tool-edit-fields" id="tool-edit-fields" hidden>
+      <span class="tool-page-count" id="tool-page-count"></span>
+      <label>Qué querés hacer<select id="tool-action"><option value="remove">Quitar las páginas indicadas</option><option value="keep">Extraer solo las páginas indicadas</option></select></label>
+      <label>Páginas<input type="text" id="tool-pages" placeholder="Ej.: 1, 3-5, 8" autocomplete="off"></label>
+    </div>
+    <p class="tool-hint" id="tool-hint"></p>
+    <div class="tool-actions"><button class="dl-btn" type="button" id="tool-run" disabled>Procesar archivo</button><a class="tool-save" id="tool-save" hidden>Guardar archivo</a></div>
+    <p class="tool-status" id="tool-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
 <footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Iniciando motor…</span></span></footer>
 </div></body>
 </html>
+
 

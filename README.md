@@ -17,13 +17,13 @@ Descargador de videos multiplataforma, simple y gratuito, con la calidad que eli
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://www.twitch.tv/)
 [![Kick](https://img.shields.io/badge/Kick-53FC18?style=flat-square&logo=kick&logoColor=black)](https://kick.com/)
 
-<h1><a href="https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-portable.exe"><img src="assets/logo.svg" width="32" height="32" alt="Downly" align="absmiddle"> &nbsp;DESCARGAR DOWNLY</a></h1>
+<h1><a href="https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-Setup.exe"><img src="assets/logo.svg" width="32" height="32" alt="Downly" align="absmiddle"> &nbsp;DESCARGAR DOWNLY</a></h1>
 
-Windows 10/11 · 64 bits · Portable · Gratis
+Windows 10/11 · 64 bits · Instalador gratuito
 
 <h2><a href="https://proviuy.github.io/downly/">VER DEMO WEB</a></h2>
 
-La demo sirve para conocer el diseño y las pestañas; no realiza descargas reales.
+La web muestra la interfaz de videos y permite usar las herramientas PDF localmente. Las descargas de video requieren Windows.
 
 </div>
 
@@ -33,26 +33,34 @@ Una aplicación que reúne YouTube, TikTok, Instagram, X, Twitch y Kick en una s
 
 ## Cómo descargar y abrir Downly
 
-1. Hacé clic en **[Descargar Downly](https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-portable.exe)**.
-2. Guardá el archivo `Downly-Windows-x64-portable.exe` en tu computadora.
-3. Hacé doble clic para abrirlo. Es una aplicación portable: **no hay que instalar Python, Node.js ni configurar servidores**.
+1. Hacé clic en **[Descargar Downly](https://github.com/Proviuy/downly/releases/latest/download/Downly-Windows-x64-Setup.exe)**.
+2. Guardá el archivo `Downly-Windows-x64-Setup.exe` en tu computadora.
+3. Hacé doble clic en el instalador y seguí los pasos. Una vez instalado, abrí Downly desde el escritorio o el menú Inicio. **No hay que instalar Python, Node.js ni configurar servidores**.
 
-Requiere Windows 10 u 11 de 64 bits y conexión a internet para analizar y descargar los enlaces. La primera versión no está firmada con un certificado comercial: descargala únicamente desde este repositorio oficial. Si todavía no está publicada la primera versión, podés consultar el progreso de la [compilación de Windows](https://github.com/Proviuy/downly/actions/workflows/desktop-windows.yml).
+Requiere Windows 10 u 11 de 64 bits y conexión a internet para analizar y descargar los enlaces. La aplicación no está firmada con un certificado comercial: descargala únicamente desde este repositorio oficial. Si todavía no está publicado el nuevo instalador, podés consultar el progreso de la [compilación de Windows](https://github.com/Proviuy/downly/actions/workflows/desktop-windows.yml).
 
 ## Cómo usar la aplicación
 
 1. Pegá el enlace del video o clip.
-2. Confirmá que tenés autorización para descargarlo y presioná **Buscar**.
-3. Elegí una de las calidades y formatos que estén disponibles para ese video.
+2. Presioná **Buscar**.
+3. Elegí una resolución disponible. El archivo se guarda en MP4 a 60 fps (si la fuente tiene menos fotogramas, se convierten sin añadir detalle real).
 4. Seleccioná la carpeta donde querés guardarlo y presioná **Descargar**.
 5. Seguí el progreso desde la aplicación y abrí la carpeta cuando termine.
 
+## Herramientas adicionales
+
+Disponibles también desde la web, sin subir los archivos a un servidor:
+
+- **PDF ↔ Word:** extraer texto editable a DOCX o convertir el texto de un DOCX a PDF. Esta primera versión no reproduce exactamente el diseño, imágenes o tablas y no incluye OCR.
+- **Editar PDF:** quitar páginas o extraer solo las elegidas (por ejemplo, 1, 3-5), conservando el archivo original.
+- **PDF ↔ JPEG:** convertir cada página a JPEG (ZIP si hay varias), o unir imágenes JPEG a un PDF.
+
 ## Estado del proyecto
 
-- **Demo web:** muestra la interfaz original desde el navegador, sin motor de descargas.
-- **Windows:** versión de escritorio con una ventana personalizada de esquinas redondeadas, motor local, selector de calidad y carpeta de descarga, progreso y cancelación.
+- **Web:** demo de video sin motor de descargas; las herramientas de documentos sí funcionan de forma local.
+- **Windows:** versión de escritorio con una ventana personalizada de esquinas redondeadas, motor local, selector de resolución MP4 a 60 fps, carpeta de descarga, progreso y cancelación. Incluye las mismas herramientas PDF.
 
-Las plataformas pueden cambiar sus servicios; no se garantiza que todos los enlaces o todas las calidades estén disponibles. Downly no elimina marcas de agua incorporadas al video ni accede a contenido restringido.
+Las plataformas pueden cambiar sus servicios; no se garantiza que todos los enlaces o todas las calidades estén disponibles. Si una plataforma ofrece una versión sin marca de agua, Downly puede utilizarla; no altera marcas ya incorporadas al video ni accede a contenido restringido.
 
 ## ¿Por qué hice esto?
 
@@ -71,3 +79,4 @@ Los logos de las redes se muestran mediante [Simple Icons](https://simpleicons.o
 **by Provi** · [Más proyectos](https://github.com/Proviuy)
 
 </div>
+

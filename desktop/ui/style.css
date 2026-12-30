@@ -1,4 +1,4 @@
-body{color-scheme:light dark;--ink:light-dark(#161616,#f2f2f2);--sub:light-dark(#666,#999);--bg:light-dark(#fbfaf9,#111112);--panel:light-dark(#fff,#19191b);--line:light-dark(#e8e6e5,#303033);--brand:#eb1741;--brand2:#ff5163;--on-brand:#fff;--tint:light-dark(#fff0f2,#2d191c);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);margin:0;min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s;min-width:0}
+body{color-scheme:dark;--ink:light-dark(#161616,#f2f2f2);--sub:light-dark(#666,#999);--bg:light-dark(#fbfaf9,#111112);--panel:light-dark(#fff,#19191b);--line:light-dark(#e8e6e5,#303033);--brand:#eb1741;--brand2:#ff5163;--on-brand:#fff;--tint:light-dark(#fff0f2,#2d191c);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);margin:0;min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s;min-width:0}
     body *{box-sizing:border-box}
     body[data-platform="tiktok"]{--brand:light-dark(#141414,#efffff);--brand2:#0ecbcc;--on-brand:light-dark(#fff,#111);--tint:light-dark(#e9f9f9,#162b2b);--bg:light-dark(#f7fafa,#101616);--panel:light-dark(#fff,#151b1c);--line:light-dark(#e0ebeb,#293839)}
     body[data-platform="instagram"]{--brand:#a63fc5;--brand2:#f07843;--on-brand:#fff;--tint:light-dark(#f9eef8,#2c1c31);--bg:light-dark(#fcf8fb,#18131b);--panel:light-dark(#fff,#201a24);--line:light-dark(#ece3ed,#3a3040)}
@@ -144,3 +144,6 @@ body .dl-result{margin-top:5px}
 @media(max-height:700px){body .dl-main{padding-top:17px}body .dl-platform{width:44px;height:44px;margin-bottom:10px}body .dl-desc{margin-bottom:18px}}
 @media(max-width:650px){body .dl-main{padding-left:14px;padding-right:14px}body .desktop-options{align-items:flex-start;flex-direction:column}body .window-right .dl-credit{display:none}}
 
+
+
+body .dl-format-note{color:var(--sub);font-size:12px}

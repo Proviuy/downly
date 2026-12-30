@@ -1,0 +1,40 @@
+body{color-scheme:dark}
+[hidden]{display:none!important}
+.dl-tools-nav{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none;overflow-x:auto;scrollbar-width:none}
+.dl-tool-tab{display:flex;align-items:center;gap:7px;padding:6px 12px;white-space:nowrap;min-height:33px;border-radius:7px;color:var(--sub);font-size:11.5px;font-weight:600;cursor:pointer}
+.dl-tool-tab[aria-selected=true],.dl-tool-tab:hover{background:var(--tint);color:var(--ink)}
+.dl-tool-tab:disabled{opacity:.45;cursor:default}
+.tool-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:19px;overflow:hidden;border-radius:4px;background:#d84148;color:#fff;font-size:8px;line-height:1;font-weight:800;flex:none}
+.tool-badge span{display:flex;align-items:center;justify-content:center;height:100%;width:50%;font-size:8px}
+.tool-badge .half-pdf{background:#dc4249}
+.tool-badge .half-word{background:#2b5cbe}
+.tool-badge .half-image{background:#238779;font-size:12px}
+.tool-badge .half-edit{background:#b64938;font-size:13px}
+body[data-platform=tools]{--brand:#aab8ff;--brand2:#8598ef;--on-brand:#12131b;--tint:#282b40;--bg:#111114;--panel:#19191e;--line:#303036}
+.tool-main{max-width:760px}
+.tool-head{text-align:center;margin:8px 0 24px}
+.tool-head .tool-badge{width:52px;height:42px;border-radius:11px;margin-bottom:13px;font-size:17px}
+.tool-head .tool-badge span{font-size:18px}
+.tool-head h1{font-size:29px;letter-spacing:-1px;margin:0 0 5px}
+.tool-head p{margin:0;color:var(--sub);font-size:13px}
+.tool-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:15px}
+.tool-directions{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:9px}
+.tool-directions button{border-radius:7px;color:var(--sub);flex:1;padding:8px 10px;cursor:pointer;font-weight:600}
+.tool-directions button[aria-selected=true]{background:var(--tint);color:var(--brand)}
+.tool-file{border:1px dashed var(--line);border-radius:11px;background:var(--bg);padding:18px 12px;text-align:center;cursor:pointer;display:block}
+.tool-file:hover,.tool-file:focus-within{border-color:var(--brand)}
+.tool-file strong{display:block;font-size:14px;color:var(--ink);margin-bottom:5px}
+.tool-file span{color:var(--sub);font-size:12px;display:block;overflow-wrap:anywhere}
+.tool-file input{position:absolute;width:1px;height:1px;opacity:0}
+.tool-card input[type=text],.tool-card select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);width:100%;outline:none}
+.tool-card input[type=text]:focus{border-color:var(--brand)}
+.tool-edit-fields{display:grid;gap:10px;font-size:13px}
+.tool-edit-fields label{display:grid;gap:5px;color:var(--sub)}
+.tool-page-count{color:var(--sub);font-size:12px}
+.tool-hint,.tool-status{color:var(--sub);font-size:12px;margin:0;overflow-wrap:anywhere}
+.tool-status[data-error=true]{color:#f28487}
+.tool-actions{display:flex;gap:10px;align-items:center}
+.tool-actions .dl-btn{min-width:140px;justify-content:center}
+.tool-actions .tool-save{color:var(--brand);text-decoration:none;font-size:13px;font-weight:650}
+.tool-actions .tool-save:hover{text-decoration:underline}
+@media(max-width:560px){.dl-tools-nav{justify-content:flex-start}.dl-tool-tab{padding:7px 8px;font-size:10.5px}.tool-head h1{font-size:23px}.tool-card{padding:14px}}

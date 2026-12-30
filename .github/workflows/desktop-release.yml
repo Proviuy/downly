@@ -37,17 +37,18 @@ jobs:
           cd "$RUNNER_TEMP/downly-release"
           gh run download "$RUN_ID" --repo "$REPO" --name Downly-Windows-x64 --dir .
           shopt -s nullglob
-          files=(Downly-*-Windows-x64-portable.exe)
+          files=(Downly-*-Windows-x64-Setup.exe)
           [[ ${#files[@]} -eq 1 && -s "${files[0]}" ]]
           file="${files[0]}"
-          [[ "$file" =~ ^Downly-([0-9]+\.[0-9]+\.[0-9]+)-Windows-x64-portable\.exe$ ]]
+          [[ "$file" =~ ^Downly-([0-9]+\.[0-9]+\.[0-9]+)-Windows-x64-Setup\.exe$ ]]
           version="${BASH_REMATCH[1]}"
           tag="desktop-v$version"
           if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
             echo "Esta versión ya está publicada; aumentá la versión para una compilación nueva."
             exit 0
           fi
-          mv -- "$file" Downly-Windows-x64-portable.exe
-          gh release create "$tag" 'Downly-Windows-x64-portable.exe#Downly para Windows (64 bits, portable)' \
+          mv -- "$file" Downly-Windows-x64-Setup.exe
+          gh release create "$tag" 'Downly-Windows-x64-Setup.exe#Downly para Windows (64 bits, instalador)' \
             --repo "$REPO" --target "$sha" --title "Downly Desktop $version" --latest \
-            --notes "Versión portable para Windows 10/11 de 64 bits. Descargá el archivo EXE y abrilo; no requiere instalación ni Python. El motor funciona localmente. Utilizá Downly solo con videos propios o autorizados. Esta compilación no está firmada con un certificado comercial."
+            --notes "Instalador de Downly para Windows 10/11 de 64 bits. Ejecutalo una vez para instalar la aplicación; después abrí Downly desde Inicio o el escritorio. Incluye modo oscuro, MP4 a 60 fps y herramientas PDF locales. No requiere Python ni servidores. Utilizá Downly para contenido propio o autorizado. La compilación no está firmada con un certificado comercial."
+

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'desktop/**'
+      - 'tools-panel.css'
+      - 'tools-panel.js'
+      - 'tools-engine.mjs'
       - '.github/workflows/desktop-windows.yml'
 
 permissions:
@@ -39,7 +42,7 @@ jobs:
         run: ./prepare-tools.ps1
       - name: Probar inicio de la aplicación
         run: npm run smoke
-      - name: Generar ejecutable portable
+      - name: Generar instalador de Windows
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run dist
@@ -47,7 +50,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Downly-Windows-x64
-          path: desktop/dist/Downly-*-Windows-x64-portable.exe
+          path: desktop/dist/Downly-*-Windows-x64-Setup.exe
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+

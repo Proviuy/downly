@@ -3,3 +3,7 @@ dist/
 tools/
 build/icon.png
 ui/assets/icons/
+ui/vendor/
+ui/tools-panel.css
+ui/tools-panel.js
+ui/tools-engine.mjs

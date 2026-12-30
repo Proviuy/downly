@@ -47,31 +47,36 @@ const cleanId=id=>typeof id==='string'&&/^[\w.-]{1,100}$/.test(id);
 const hasVideo=f=>typeof f.vcodec==='string'&&f.vcodec!=='none';
 const hasAudio=f=>typeof f.acodec==='string'&&f.acodec!=='none';
 const finite=n=>Number.isFinite(Number(n))?Number(n):0;
-const codecName=value=>String(value||'').split('.')[0].toUpperCase().slice(0,12);
+const sourceRate=f=>finite(f.fps);
+const original60=f=>Math.abs(sourceRate(f)-60)<0.001;
+const h264=f=>/^avc1|^h264/i.test(f.vcodec||'');
+const watermark=f=>f.has_watermark===true||(/watermark/i.test(f.format_note||'')&&!/no.watermark|without.watermark|watermark.free/i.test(f.format_note||''));
 function formatsFor(info, canMerge) {
+  if(!canMerge)return [];
   const formats=Array.isArray(info.formats)?info.formats:[];
   const audio=formats.filter(a=>!a.has_drm&&cleanId(a.format_id)&&a.vcodec==='none'&&hasAudio(a)&&['m4a','webm','mp4','opus','ogg'].includes(a.ext));
-  const variants=[];
+  const choices=new Map();
   for(const f of formats){
     if(f.has_drm||!cleanId(f.format_id)||!hasVideo(f)||!VIDEO_EXT.has(f.ext)||!finite(f.height))continue;
     if(['mhtml','images'].includes(f.protocol))continue;
-    let a=null,ext=f.ext;
+    let a=null;
     if(!hasAudio(f)){
-      if(!canMerge)continue;
-      const pref=f.ext==='mp4'?['m4a','mp4']:f.ext==='webm'?['webm','opus']: [];
+      const pref=f.ext==='mp4'?['m4a','mp4']:f.ext==='webm'?['webm','opus']:[];
       const matches=audio.filter(x=>pref.includes(x.ext));
       a=[...(matches.length?matches:audio)].sort((x,y)=>finite(y.abr||y.tbr)-finite(x.abr||x.tbr))[0];
       if(!a)continue;
-      if(!pref.includes(a.ext))ext='mkv';
     }
-    const fps=finite(f.fps),height=finite(f.height),bitrate=finite(f.tbr||f.vbr);
-    const size=finite(f.filesize||f.filesize_approx)+(a?finite(a.filesize||a.filesize_approx):0);
-    const approximate=Boolean((!f.filesize&&f.filesize_approx)||(a&&!a.filesize&&a.filesize_approx));
-    const label=[height+'p',fps?Math.round(fps)+' fps':'',ext.toUpperCase(),codecName(f.vcodec),bitrate?Math.round(bitrate)+' kbps':'',size?((approximate?'~':'')+(size/1024/1024).toFixed(1)+' MB'):''].filter(Boolean).join(' · ');
-    variants.push({engineId:f.format_id+(a?'+'+a.format_id:''),label,height,ext,merge:Boolean(a),fps,bitrate,size});
+    const height=finite(f.width)&&finite(f.width)<finite(f.height)?finite(f.width):finite(f.height);
+    const fps=sourceRate(f),bitrate=finite(f.tbr||f.vbr);
+    const v={engineId:f.format_id+(a?'+'+a.format_id:''),height,ext:'mp4',label:height+'p · MP4 · 60 fps',merge:Boolean(a),fps,bitrate,converted:!original60(f),
+      native:fps>=59.5,watermark:watermark(f),direct:f.ext==='mp4'&&h264(f)};
+    const previous=choices.get(height);
+    // Priorizar las versiones no marcadas cuando la fuente ofrece esa información, luego
+    // frecuencia nativa cercana a 60 y calidad de video; una opción por resolución.
+    function compare(x,y){return Number(y.watermark)-Number(x.watermark)||Number(x.native)-Number(y.native)||x.bitrate-y.bitrate||Number(x.direct)-Number(y.direct)||x.fps-y.fps;}
+    if(!previous||compare(v,previous)>0)choices.set(height,v);
   }
-  variants.sort((a,b)=>b.height-a.height||b.fps-a.fps||b.bitrate-a.bitrate);
-  return variants;
+  return [...choices.values()].sort((a,b)=>b.height-a.height);
 }
 
 function displayName(filePath){return path.basename(filePath);}
@@ -80,3 +85,4 @@ function insideFolder(folder,filePath){
   return Boolean(rel)&&!path.isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('..'+path.sep);
 }
 module.exports={validateURL,ensureAccessible,formatsFor,insideFolder,displayName};
+
