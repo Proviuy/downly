@@ -15,7 +15,7 @@ Descargador de videos multiplataforma, simple y gratuito, con la calidad que eli
 [![Twitch](https://img.shields.io/badge/Twitch-9146FF?style=flat-square&logo=twitch&logoColor=white)](https://www.twitch.tv/)
 [![Kick](https://img.shields.io/badge/Kick-53FC18?style=flat-square&logo=kick&logoColor=black)](https://kick.com/)
 
-[**Abrir Downly →**](https://proviuy.github.io/downly/)
+<h1 align="center"><a href="https://proviuy.github.io/downly/">⬇️ ABRIR DOWNLY</a></h1>
 
 </div>
 
@@ -25,49 +25,16 @@ Una aplicación web que reúne seis plataformas en una sola interfaz. Cada red s
 
 ## ¿Qué puedo hacer?
 
-- Pegar un enlace y detectar automáticamente a qué plataforma pertenece.
-- Consultar los formatos y resoluciones disponibles del archivo original.
-- Elegir la calidad, el formato y los FPS cuando la fuente los ofrece.
-- Descargar videos propios o con autorización sin agregar una marca de agua. Si la fuente tiene una marca incorporada, Downly no la elimina.
-- Cambiar entre YouTube, TikTok, Instagram, X, Twitch y Kick sin recargar la página.
+- Pegar un enlace para detectar automáticamente la plataforma.
+- Cambiar entre YouTube, TikTok, Instagram, X, Twitch y Kick.
+- Explorar las opciones de calidad de la interfaz y su estética personalizada.
+- Usar la página desde el celular o la computadora, sin instalar nada.
 
-## Cómo usarlo
+## Estado del proyecto
 
-La interfaz funciona como vista previa en un alojamiento estático. Para consultar y descargar videos reales, esta primera versión necesita ejecutar el motor local en tu computadora.
+Downly está en desarrollo. Esta primera versión web incluye el diseño, la detección de enlaces y un selector de calidades de ejemplo. Las descargas reales aún no están disponibles.
 
-### Requisitos
-
-- Python 3.10 o superior.
-- FFmpeg instalado y disponible en el PATH para combinar formatos de video y audio cuando la fuente los entrega por separado.
-- Una conexión a internet.
-
-### Instalación
-
-```bash
-git clone https://github.com/Proviuy/downly.git
-cd downly
-python -m venv .venv
-```
-
-Activá el entorno virtual:
-
-- Windows: `.venv\Scripts\activate`
-- macOS/Linux: `source .venv/bin/activate`
-
-```bash
-python -m pip install -r requirements.txt
-python server.py
-```
-
-Abrí **http://127.0.0.1:8765** en tu navegador. Pegá un enlace, confirmá que tenés permiso para descargar ese contenido y elegí una de las opciones disponibles.
-
-### Estado de la primera versión
-
-- La interfaz, la detección de plataforma y el selector de formatos están implementados.
-- El motor local está preparado para consultar las seis plataformas usando yt-dlp. La compatibilidad real depende de cada video, los cambios de la plataforma y los requisitos del extractor (por ejemplo, algunas fuentes pueden necesitar dependencias adicionales).
-- No se pueden prometer todas las calidades de todos los videos: se muestran los formatos compatibles que devuelve la fuente, con un límite inicial de 1 GB y dos horas por video.
-- No admite transmisiones en vivo, listas, contenido restringido ni eliminación de marcas de agua incorporadas.
-- GitHub Pages solo aloja la interfaz, no ejecuta el motor Python. Para compartir un descargador funcional por internet habrá que preparar un servicio independiente con acceso controlado. No se debe exponer este motor local directamente a internet.
+Hecho únicamente con HTML, CSS y JavaScript, publicado en GitHub Pages.
 
 ## ¿Por qué hice esto?
 
