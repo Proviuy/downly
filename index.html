@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Todas tus plataformas favoritas en un solo descargador.">
+<title>Downly · by Provi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23171717'/%3E%3Cpath d='M16 7v13m-6-6 6 6 6-6M8 22v3h16v-3' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body data-platform="youtube">
+<header class="dl-head">
+  <div class="dl-brand"><span class="dl-mark" aria-hidden="true">↓</span>downly<span style="color:var(--brand);margin-left:-10px">.</span></div>
+  <span class="dl-credit">by Provi</span>
+</header>
+<nav class="dl-nav" aria-label="Plataformas">
+  <button class="dl-tab" type="button" data-platform="youtube" aria-selected="true"><span class="dl-brand-icon" data-logo="youtube" aria-hidden="true"></span>YouTube</button>
+  <button class="dl-tab" type="button" data-platform="tiktok" aria-selected="false"><span class="dl-brand-icon" data-logo="tiktok" aria-hidden="true"></span>TikTok</button>
+  <button class="dl-tab" type="button" data-platform="instagram" aria-selected="false"><span class="dl-brand-icon" data-logo="instagram" aria-hidden="true"></span>Instagram</button>
+  <button class="dl-tab" type="button" data-platform="twitter" aria-selected="false"><span class="dl-brand-icon" data-logo="x" aria-hidden="true"></span>Twitter</button>
+  <button class="dl-tab" type="button" data-platform="twitch" aria-selected="false"><span class="dl-brand-icon" data-logo="twitch" aria-hidden="true"></span>Twitch</button>
+  <button class="dl-tab" type="button" data-platform="kick" aria-selected="false"><span class="dl-brand-icon" data-logo="kick" aria-hidden="true"></span>Kick</button>
+</nav>
+<main class="dl-main">
+  <div class="dl-hero">
+    <div class="dl-platform"><span id="dl-platform-icon" class="dl-brand-icon" data-logo="youtube" aria-hidden="true"></span></div>
+    <h1>Descarga videos de <span id="dl-platform-name">YouTube</span></h1>
+    <p class="dl-desc">Pegá un enlace y elegí la calidad de tu video.</p>
+  </div>
+  <form class="dl-search" id="dl-form">
+    <span class="dl-link-icon" aria-hidden="true">↗</span>
+    <input class="dl-url" id="dl-url" aria-label="Enlace del video" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" required>
+    <button type="button" class="dl-paste" id="dl-paste" aria-label="Pegar enlace" title="Pegar enlace">▤</button>
+    <button type="submit" class="dl-btn" id="dl-search-btn">Buscar →</button>
+  </form>
+  <label class="dl-permission"><input type="checkbox" id="dl-permission"> Confirmo que es mi contenido o que tengo autorización para descargarlo.</label>
+  <div class="dl-message" id="dl-message" aria-live="polite"></div>
+  <section class="dl-result" id="dl-result" aria-label="Video y calidades disponibles" hidden>
+    <div class="dl-example" id="dl-example"><span class="dl-dot"></span> <span id="dl-example-label">Video encontrado</span></div>
+    <div class="dl-video">
+      <div class="dl-thumb"><span aria-hidden="true" style="font-size:26px">▶</span><img id="dl-thumb" alt="" hidden><span id="dl-duration" class="dl-length"></span></div>
+      <div class="dl-video-text"><div id="dl-video-title" class="dl-video-title"></div><div id="dl-video-meta" class="dl-meta"></div></div>
+    </div>
+    <div class="dl-line"></div>
+    <div class="dl-controls">
+      <div class="dl-field"><label for="dl-quality">Calidad y formato</label><select id="dl-quality"></select></div>
+      <button type="button" class="dl-btn dl-download" id="dl-download">↓ Descargar</button>
+    </div>
+    <div id="dl-result-note" aria-live="polite">Elegí una calidad disponible en la fuente.</div>
+  </section>
+  <p class="dl-info" id="dl-info" hidden>Esta página muestra el diseño. Para descargar contenido autorizado, <a href="https://github.com/Proviuy/downly#cómo-usarlo">iniciá el motor local</a>.</p>
+</main>
+<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state" data-ready="false"><span class="dl-dot"></span><span id="dl-state-text">Comprobando motor…</span></span></footer>
+</body>
+</html>
