@@ -7,7 +7,7 @@
 <title>Downly · by Provi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23171717'/%3E%3Cpath d='M16 7v13m-6-6 6 6 6-6M8 22v3h16v-3' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<script src="script.js?v=0.2" defer></script>
 </head>
 <body data-platform="youtube">
 <header class="dl-head">
@@ -34,23 +34,22 @@
     <button type="button" class="dl-paste" id="dl-paste" aria-label="Pegar enlace" title="Pegar enlace">▤</button>
     <button type="submit" class="dl-btn" id="dl-search-btn">Buscar →</button>
   </form>
-  <label class="dl-permission"><input type="checkbox" id="dl-permission"> Confirmo que es mi contenido o que tengo autorización para descargarlo.</label>
   <div class="dl-message" id="dl-message" aria-live="polite"></div>
-  <section class="dl-result" id="dl-result" aria-label="Video y calidades disponibles" hidden>
-    <div class="dl-example" id="dl-example"><span class="dl-dot"></span> <span id="dl-example-label">Video encontrado</span></div>
+  <section class="dl-result" id="dl-result" aria-label="Vista previa de las calidades" hidden>
+    <div class="dl-example" id="dl-example"><span class="dl-dot"></span> <span id="dl-example-label">Vista previa · datos de ejemplo</span></div>
     <div class="dl-video">
-      <div class="dl-thumb"><span aria-hidden="true" style="font-size:26px">▶</span><img id="dl-thumb" alt="" hidden><span id="dl-duration" class="dl-length"></span></div>
+      <div class="dl-thumb"><span aria-hidden="true" style="font-size:26px">▶</span><span id="dl-duration" class="dl-length"></span></div>
       <div class="dl-video-text"><div id="dl-video-title" class="dl-video-title"></div><div id="dl-video-meta" class="dl-meta"></div></div>
     </div>
     <div class="dl-line"></div>
     <div class="dl-controls">
       <div class="dl-field"><label for="dl-quality">Calidad y formato</label><select id="dl-quality"></select></div>
-      <button type="button" class="dl-btn dl-download" id="dl-download">↓ Descargar</button>
+      <button type="button" class="dl-btn dl-download" id="dl-download" disabled>↓ Descargar</button>
     </div>
-    <div id="dl-result-note" aria-live="polite">Elegí una calidad disponible en la fuente.</div>
+    <div id="dl-result-note" aria-live="polite">Calidades ilustrativas; dependen de cada video.</div>
   </section>
-  <p class="dl-info" id="dl-info" hidden>Esta página muestra el diseño. Para descargar contenido autorizado, <a href="https://github.com/Proviuy/downly#cómo-usarlo">iniciá el motor local</a>.</p>
+  <p class="dl-info" id="dl-info">La descarga de videos reales todavía no está disponible desde la web.</p>
 </main>
-<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state" data-ready="false"><span class="dl-dot"></span><span id="dl-state-text">Comprobando motor…</span></span></footer>
+<footer class="dl-footer"><span>downly. · by Provi</span><span class="dl-state" id="dl-state"><span class="dl-dot"></span><span id="dl-state-text">Vista previa · v0.2</span></span></footer>
 </body>
 </html>
